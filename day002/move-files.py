@@ -4,6 +4,25 @@ import shutil
 from datetime import datetime
 import argparse
 
+"""
+動かすには
+コマンド：python move-files.py --config 設定jsonファイルの絶対パス
+
+設定jsonファイル
+{
+  "from": "移動元の絶対パス",
+  "to": "移動先の絶対パス",
+  "valid_suffixes": ["許容する拡張子リスト"],
+  "ignore_suffixes": ["無視する拡張子リスト"],
+  "categorize_type": 分類方法
+                        "" なら移動だけ
+                        "suffix" なら拡張子ごと
+                        "cmonth" なら作成月ごと
+}
+"""
+
+
+
 def get_config():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True, help="JSON設定のファイルパス")
